@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref } from "vue";
 import { useData } from "vitepress";
+import Stories from "./Stories.vue";
 const { page } = useData();
 const flavors = [
   {
@@ -63,7 +64,8 @@ async function placeOrder() {
     <a class="logo" href="./" aria-label="FUEL home">FUEL<span>®</span></a>
     <nav>
       <a href="./#lineup" @click="checkoutOpen = false">The lineup</a
-      ><a href="./#story" @click="checkoutOpen = false">Our story</a>
+      ><a href="./#stories" @click="checkoutOpen = false">Stories</a>
+      <a href="./#story" @click="checkoutOpen = false">Our story</a>
     </nav>
   </header>
   <main v-if="!page.isNotFound">
@@ -208,6 +210,7 @@ async function placeOrder() {
         {{ orderPlaced ? "Explore more flavors" : "Back to flavors" }}
       </button>
     </section>
+    <Stories v-show="!checkoutOpen" />
     <section v-show="!checkoutOpen" id="story" class="story">
       <div>
         <p class="label">OUR STORY</p>
